@@ -1,3 +1,6 @@
+# WindowsPS_TeamsAddinForOutlook - Copyright (C) 2025 Richamillion (https://github.com/Richamillion)
+# Licensed under the GNU General Public License v3.0. Keep this notice when you share or change this file.
+
 # Stop Teams and Outlook
 Write-Host "Stopping Teams and Outlook processes..." -NoNewline
 Get-Process -Name "Teams","ms-teams","OUTLOOK" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
