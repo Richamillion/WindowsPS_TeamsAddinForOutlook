@@ -1,3 +1,6 @@
+# WindowsPS_TeamsAddinForOutlook - Copyright (C) 2025 Richamillion (https://github.com/Richamillion)
+# Licensed under the GNU General Public License v3.0. Keep this notice when you share or change this file.
+
 # Install latest online version of Teams
 Write-Host "Installing new Teams..." -NoNewline
 Start-Process "C:\AppInstalelrs\Teams\teamsbootstrapper.exe" -ArgumentList "-p" -Wait
