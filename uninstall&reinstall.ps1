@@ -61,9 +61,22 @@ Get-AppxProvisionedPackage -Online | Where-Object {
 Write-Host " done!"
 
 # Install latest online version of Teams
+# Only run the bootstrapper if it's there and signed by Microsoft, since it runs with admin rights
 Write-Host "Installing new Teams..." -NoNewline
-Start-Process "C:\AppInstallers\Teams\teamsbootstrapper.exe" -ArgumentList "-p" -Wait
-Write-Host " done!"
+$bootstrapper = "C:\AppInstallers\Teams\teamsbootstrapper.exe"
+if (-not (Test-Path $bootstrapper)) {
+    Write-Host " failed!"
+    Write-Warning "Could not find $bootstrapper"
+} else {
+    $signature = Get-AuthenticodeSignature -FilePath $bootstrapper
+    if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation') {
+        Write-Host " failed!"
+        Write-Warning "$bootstrapper is not validly signed by Microsoft (status: $($signature.Status)). Not running it."
+    } else {
+        Start-Process $bootstrapper -ArgumentList "-p" -Wait
+        Write-Host " done!"
+    }
+}
 
 # Install Teams Outlook Add-in
 Write-Host "Installing Teams Outlook Add-in..." -NoNewline
